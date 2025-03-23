@@ -1,0 +1,122 @@
+Overview
+InfluenceIQ is a web application designed to rank public figures based on credibility, longevity, and meaningful engagement, offering a smarter alternative to traditional popularity metrics. The frontend provides an engaging, modern user interface where users can explore rankings, search for figures, and view detailed insights. It integrates with a backend API to fetch real data, falling back to demo data if the API fails, ensuring a smooth experience. Built with React-TS for type safety and rapid development, this frontend targets a functional, visually appealing MVP with a contemporary design that wows hackathon judges.
+
+Pages
+1. Homepage
+Purpose: Serve as the welcoming entry point, introducing InfluenceIQ and encouraging exploration.
+Key Elements:
+A bold, eye-catching hero section with a tagline (e.g., "Redefining Influence with Data-Driven Precision") and a prominent search bar.
+A showcase of trending or top-ranked public figures (e.g., a carousel or grid) to highlight the app’s capabilities.
+A call-to-action button (e.g., “Explore Rankings”) linking to the Dashboard.
+A footer with quick links to the About page and a brief mission statement.
+2. Dashboard
+Purpose: Provide an interactive overview of rankings and trends for multiple public figures.
+Key Elements:
+A dynamic list or grid of public figures with their names and overall ranking scores.
+Filters or sorting options (e.g., by score, credibility, or category like “Tech” or “Entertainment”) to customize the view.
+A mini-search bar for quick lookups, redirecting to the Profile page.
+A “Top Performers” widget highlighting the highest-ranked figures in key metrics (e.g., credibility, engagement).
+3. Profile Page
+Purpose: Display in-depth ranking details for a specific public figure.
+Key Elements:
+The figure’s name at the top, styled prominently.
+An overall ranking score (out of 100) with a modern gauge or circular progress indicator.
+A detailed breakdown of credibility, longevity, and engagement, each with its own score and visual (e.g., sleek progress bars).
+A subtle note if demo data is used (e.g., “Demo data displayed”).
+A “Back to Dashboard” link for easy navigation.
+4. About Page
+Purpose: Explain InfluenceIQ’s mission and methodology, adding depth for hackathon appeal.
+Key Elements:
+A modern layout with sections on how rankings are calculated (e.g., X API and Wikipedia data with AI analysis).
+A value proposition (e.g., “Why credibility beats popularity”).
+A simple FAQ addressing demo data and future potential.
+Functionalities
+1. Search Functionality (Homepage & Dashboard)
+Description: Allow users to search for public figures from both the Homepage and Dashboard.
+Behavior:
+On the Homepage, a large search bar initiates a query, directing users to the Profile Page with results.
+On the Dashboard, a smaller search bar provides quick access, also linking to the Profile Page.
+Searches trigger an API call, switching to demo data if the API fails, ensuring continuity.
+2. Data Display (Dashboard & Profile Page)
+Description: Present ranking data in an engaging, modern format across pages.
+Behavior:
+Dashboard: Show a scrollable list or grid of figures with names and scores, styled with hover effects or cards for a clean look.
+Profile Page: Display detailed scores with modern visuals (e.g., animated bars or a radial chart) and a breakdown of credibility, longevity, and engagement.
+Indicate demo data usage subtly when applicable, maintaining professionalism.
+3. API Call Handling
+Description: Fetch ranking data from the backend with a robust fallback mechanism.
+Details:
+Send GET requests to an endpoint like /api/rank/:figure using the figure’s name.
+Expect JSON responses with fields for name, overall score, and component scores (credibility, longevity, engagement).
+If the API fails (e.g., network error, timeout, or no data), use pre-defined demo data (e.g., a generic figure with balanced scores).
+Show a loading animation (e.g., a sleek spinner) during fetches, and provide feedback if demo data is used.
+4. Navigation
+Description: Enable fluid movement between pages with a modern touch.
+Details:
+Implement client-side routing with paths: / (Homepage), /dashboard (Dashboard), /profile/:figure (Profile), /about (About).
+Add a sticky navigation bar or sidebar with links to all pages, styled with a minimalist, modern aesthetic.
+5. User Experience Enhancements
+Loading States: Use smooth, animated loading indicators (e.g., a pulsing circle) during API calls.
+Error Handling: Display subtle notifications for issues (e.g., “Using demo data due to connectivity”) without breaking the flow.
+Input Validation: Prevent empty searches with a modern tooltip or shake animation on the input field.
+Responsiveness: Ensure the UI adapts to all screen sizes with a mobile-first design approach.
+6. Additional Features
+Autocomplete Search: Suggest figure names as users type, using a static list or future API integration, styled with a dropdown.
+Comparison Mode: On the Profile Page, offer an option to add a second figure for side-by-side comparison, displayed in a split layout.
+Share Functionality: Include a button to copy the Profile Page URL, styled as a sleek icon with hover feedback.
+Sorting & Filtering (Dashboard): Allow users to sort figures by score or filter by category, with modern toggle switches or dropdowns.
+Trend Insights (Dashboard): Highlight rising stars or top performers in a visually distinct widget, using bold typography or gradients.
+Implementation Details
+1. Project Setup
+Start with a React-TS environment using a fast setup tool to streamline development.
+Add tools for:
+Making API requests efficiently.
+Managing routing between pages.
+Creating modern visualizations (e.g., charts or progress indicators).
+2. Component Structure
+Homepage Component: Handle the hero section, search bar, and trending showcase.
+Dashboard Component: Manage the list of figures, filters, and mini-search.
+Profile Page Component: Fetch and display detailed ranking data.
+Search Component: A reusable search input for both Homepage and Dashboard.
+Profile Display Component: Render the score breakdown with visuals.
+About Page Component: Present static content with a modern layout.
+3. State Management
+Track states for:
+Search queries entered by the user.
+Fetched or demo ranking data.
+Loading progress during API calls.
+Any errors or fallback triggers.
+Use lifecycle logic to fetch data when navigating to the Profile Page or submitting a search.
+4. API Integration
+Prepare a utility function to:
+Send requests to the backend with the figure’s name.
+Process successful responses into usable data.
+Fall back to demo data if the request fails, keeping the app operational.
+Define a data structure for rankings, including name and all relevant scores.
+5. Styling
+Adopt a modern styling approach with:
+A clean, minimalist color scheme (e.g., dark mode with neon accents or a light theme with soft gradients).
+Smooth transitions and hover effects for interactivity (e.g., scaling cards on hover).
+Bold, legible typography (e.g., sans-serif fonts with varying weights).
+6. Visualizations
+Incorporate contemporary visual elements:
+Animated progress bars or circular gauges for scores.
+A compact chart on the Profile Page to show score distribution.
+Card-based layouts on the Dashboard with subtle shadows or borders.
+Modern UI Design Guidelines
+Aesthetic: Use a sleek, futuristic vibe with gradients, rounded corners, and minimal padding for a spacious feel.
+Interactivity: Add micro-animations (e.g., button presses, loading spins) to enhance engagement.
+Consistency: Maintain a unified design language across pages (e.g., consistent button styles, color palette).
+Accessibility: Ensure text contrast meets modern standards and navigation is intuitive.
+Additional Context and Recommendations
+Demo Data Strategy: Prepare a single demo profile (e.g., “Demo Influencer” with balanced scores) as a fallback, or a small set of varied profiles to show versatility.
+Hackathon Appeal: Highlight the modern UI and demo fallback as innovative features, emphasizing resilience and user focus.
+Future Vision: Suggest scalability (e.g., real-time updates, more data sources) in the About Page to show ambition.
+Ethical Touch: Note the goal of fair, unbiased rankings, aligning with hackathon values.
+Summary
+This frontend prompt for InfluenceIQ provides:
+
+Pages: Homepage (welcoming search), Dashboard (overview), Profile (details), About (context).
+Functionalities: Search, data display, API with demo fallback, navigation, sorting, and modern UX enhancements.
+Implementation: Structured components, state management, and a focus on a contemporary, responsive design.
+This setup delivers a polished, modern frontend that balances functionality with a standout aesthetic, perfect for a hackathon demo while meeting your requirements!
